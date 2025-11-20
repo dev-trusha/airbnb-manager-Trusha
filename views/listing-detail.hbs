@@ -9,9 +9,9 @@
         </nav>
 
         <div class="card">
-            <div class="card-header">
-                <h1>{{listing.NAME}}</h1>
-                <h3 class="text-success">{{listing.price}} per night</h3>
+            <div class="card-header bg-primary text-white">
+                <h1 class="h3 mb-0">{{listing.NAME}}</h1>
+                <h3 class="text-warning mb-0">{{listing.price}} per night</h3>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -20,15 +20,27 @@
                         <table class="table table-striped">
                             <tr>
                                 <th>Listing ID:</th>
-                                <td>{{listing.id}}</td>
+                                <td><strong>{{listing.id}}</strong></td>
                             </tr>
                             <tr>
                                 <th>Property Type:</th>
-                                <td>{{listing.property_type}}</td>
+                                <td>
+                                    {{#if listing.property_type}}
+                                        {{listing.property_type}}
+                                    {{else}}
+                                        <span class="text-muted">Not specified</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Room Type:</th>
-                                <td>{{listing.room_type}}</td>
+                                <td>
+                                    {{#if listing.room_type}}
+                                        {{listing.room_type}}
+                                    {{else}}
+                                        <span class="text-muted">Not specified</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Neighbourhood:</th>
@@ -36,7 +48,18 @@
                             </tr>
                             <tr>
                                 <th>Host:</th>
-                                <td>{{listing.host_name}} ({{listing.host_identity_verified}})</td>
+                                <td>
+                                    {{#if listing.host_name}}
+                                        {{listing.host_name}} 
+                                        {{#if listing.host_identity_verified}}
+                                            <span class="badge bg-success">Verified</span>
+                                        {{else}}
+                                            <span class="badge bg-warning">Unconfirmed</span>
+                                        {{/if}}
+                                    {{else}}
+                                        <span class="text-muted">Unknown</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Minimum Nights:</th>
@@ -53,7 +76,13 @@
                             </tr>
                             <tr>
                                 <th>Service Fee:</th>
-                                <td>{{listing.service_fee}}</td>
+                                <td>
+                                    {{#if listing.service_fee}}
+                                        {{listing.service_fee}}
+                                    {{else}}
+                                        <span class="text-muted">Not specified</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Availability (365 days):</th>
@@ -61,11 +90,23 @@
                             </tr>
                             <tr>
                                 <th>Instant Bookable:</th>
-                                <td>{{#if listing.instant_bookable}}Yes{{else}}No{{/if}}</td>
+                                <td>
+                                    {{#if listing.instant_bookable}}
+                                        <span class="badge bg-success">Yes</span>
+                                    {{else}}
+                                        <span class="badge bg-secondary">No</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Cancellation Policy:</th>
-                                <td>{{listing.cancellation_policy}}</td>
+                                <td>
+                                    {{#if listing.cancellation_policy}}
+                                        {{listing.cancellation_policy}}
+                                    {{else}}
+                                        <span class="text-muted">Not specified</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                         </table>
                     </div>
@@ -77,36 +118,88 @@
                         <table class="table table-striped">
                             <tr>
                                 <th>Number of Reviews:</th>
-                                <td>{{listing.number_of_reviews}}</td>
+                                <td>
+                                    {{#if listing.number_of_reviews}}
+                                        {{listing.number_of_reviews}}
+                                    {{else}}
+                                        <span class="text-muted">No reviews</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Review Rate:</th>
-                                <td>{{listing.review_rate_number}}/5</td>
+                                <td>
+                                    {{#if listing.review_rate_number}}
+                                        ⭐ {{listing.review_rate_number}}/5
+                                    {{else}}
+                                        <span class="text-muted">No rating</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Reviews per Month:</th>
-                                <td>{{listing.reviews_per_month}}</td>
+                                <td>
+                                    {{#if listing.reviews_per_month}}
+                                        {{listing.reviews_per_month}}
+                                    {{else}}
+                                        <span class="text-muted">No data</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Last Review:</th>
-                                <td>{{listing.last_review}}</td>
+                                <td>
+                                    {{#if listing.last_review}}
+                                        {{listing.last_review}}
+                                    {{else}}
+                                        <span class="text-muted">No reviews</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                         </table>
                     </div>
                     <div class="col-md-6">
-                        <h5>Location</h5>
+                        <h5>Location & Construction</h5>
                         <table class="table table-striped">
                             <tr>
                                 <th>Country:</th>
-                                <td>{{listing.country}} ({{listing.country_code}})</td>
+                                <td>
+                                    {{#if listing.country}}
+                                        {{listing.country}} ({{listing.country_code}})
+                                    {{else}}
+                                        <span class="text-muted">Not specified</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Coordinates:</th>
-                                <td>{{listing.lat}}, {{listing.long}}</td>
+                                <td>
+                                    {{#if listing.lat}}
+                                        {{listing.lat}}, {{listing.long}}
+                                    {{else}}
+                                        <span class="text-muted">Not available</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Construction Year:</th>
-                                <td>{{listing.Construction_year}}</td>
+                                <td>
+                                    {{#if listing.Construction_year}}
+                                        {{listing.Construction_year}}
+                                    {{else}}
+                                        <span class="text-muted">Unknown</span>
+                                    {{/if}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Host Listings Count:</th>
+                                <td>
+                                    {{#if listing.calculated_host_listings_count}}
+                                        {{listing.calculated_host_listings_count}}
+                                    {{else}}
+                                        <span class="text-muted">Unknown</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                         </table>
                     </div>
@@ -125,9 +218,18 @@
 
                 <div class="mt-4">
                     <a href="/listings" class="btn btn-secondary">Back to Listings</a>
-                    <a href="/api/listings/{{listing.id}}" class="btn btn-info">View API Data</a>
+                    <a href="/api/listings/{{listing.id}}" class="btn btn-info" target="_blank">View API Data</a>
+                    <button class="btn btn-outline-primary" onclick="copyToClipboard('{{listing.id}}')">Copy Listing ID</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+function copyToClipboard(id) {
+    navigator.clipboard.writeText(id).then(() => {
+        alert('Listing ID copied to clipboard: ' + id);
+    });
+}
+</script>

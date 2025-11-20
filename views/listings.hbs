@@ -41,6 +41,7 @@
                         <th>Room Type</th>
                         <th>Host</th>
                         <th>Reviews</th>
+                        <th>Rating</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -51,16 +52,44 @@
                         <td>{{this.NAME}}</td>
                         <td class="text-success fw-bold">{{this.price}}</td>
                         <td>{{this.neighbourhood}}</td>
-                        <td><span class="badge bg-primary">{{this.room_type}}</span></td>
-                        <td>{{this.host_name}}</td>
                         <td>
-                            <small>{{this.number_of_reviews}} reviews</small><br>
-                            <small>⭐ {{this.review_rate_number}}/5</small>
+                            {{#if this.room_type}}
+                                <span class="badge bg-primary">{{this.room_type}}</span>
+                            {{else}}
+                                <span class="badge bg-secondary">Not specified</span>
+                            {{/if}}
+                        </td>
+                        <td>
+                            {{#if this.host_name}}
+                                {{this.host_name}}
+                            {{else}}
+                                <span class="text-muted">Unknown</span>
+                            {{/if}}
+                        </td>
+                        <td>
+                            {{#if this.number_of_reviews}}
+                                <small>{{this.number_of_reviews}} reviews</small>
+                            {{else}}
+                                <small class="text-muted">No reviews</small>
+                            {{/if}}
+                        </td>
+                        <td>
+                            {{#if this.review_rate_number}}
+                                ⭐ {{this.review_rate_number}}/5
+                            {{else}}
+                                <span class="text-muted">No rating</span>
+                            {{/if}}
                         </td>
                         <td>
                             <a href="/listing/{{this.id}}" class="btn btn-sm btn-outline-primary">View</a>
                             <button class="btn btn-sm btn-outline-secondary" 
                                     onclick="copyToClipboard('{{this.id}}')">Copy ID</button>
+                        </td>
+                    </tr>
+                    {{else}}
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">
+                            No listings found. <a href="/add-listing">Add the first listing</a>
                         </td>
                     </tr>
                     {{/each}}

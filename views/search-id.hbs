@@ -7,7 +7,7 @@
                 <div class="col-md-6">
                     <div class="input-group input-group-lg">
                         <input type="text" class="form-control" name="id" 
-                               placeholder="Enter Listing ID (e.g., 1005754)" 
+                               placeholder="Enter Listing ID (e.g., 1001254)" 
                                value="{{searchId}}" required>
                         <button class="btn btn-primary" type="submit">Search</button>
                     </div>
@@ -41,7 +41,13 @@
                             </tr>
                             <tr>
                                 <th>Room Type:</th>
-                                <td>{{listing.room_type}}</td>
+                                <td>
+                                    {{#if listing.room_type}}
+                                        {{listing.room_type}}
+                                    {{else}}
+                                        <span class="text-muted">Not specified</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                         </table>
                     </div>
@@ -49,11 +55,26 @@
                         <table class="table table-bordered">
                             <tr>
                                 <th>Host:</th>
-                                <td>{{listing.host_name}}</td>
+                                <td>
+                                    {{#if listing.host_name}}
+                                        {{listing.host_name}}
+                                    {{else}}
+                                        <span class="text-muted">Unknown</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Reviews:</th>
-                                <td>{{listing.number_of_reviews}} (⭐ {{listing.review_rate_number}}/5)</td>
+                                <td>
+                                    {{#if listing.number_of_reviews}}
+                                        {{listing.number_of_reviews}} reviews
+                                    {{else}}
+                                        No reviews
+                                    {{/if}}
+                                    {{#if listing.review_rate_number}}
+                                        (⭐ {{listing.review_rate_number}}/5)
+                                    {{/if}}
+                                </td>
                             </tr>
                             <tr>
                                 <th>Minimum Nights:</th>
@@ -65,7 +86,13 @@
                             </tr>
                             <tr>
                                 <th>Property Type:</th>
-                                <td>{{listing.property_type}}</td>
+                                <td>
+                                    {{#if listing.property_type}}
+                                        {{listing.property_type}}
+                                    {{else}}
+                                        <span class="text-muted">Not specified</span>
+                                    {{/if}}
+                                </td>
                             </tr>
                         </table>
                     </div>

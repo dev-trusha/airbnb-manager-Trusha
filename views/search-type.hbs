@@ -36,6 +36,7 @@
                                 <th>Neighbourhood</th>
                                 <th>Host</th>
                                 <th>Reviews</th>
+                                <th>Rating</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -46,8 +47,27 @@
                                 <td>{{this.NAME}}</td>
                                 <td class="text-success fw-bold">{{this.price}}</td>
                                 <td>{{this.neighbourhood}}</td>
-                                <td>{{this.host_name}}</td>
-                                <td>{{this.number_of_reviews}} (⭐ {{this.review_rate_number}})</td>
+                                <td>
+                                    {{#if this.host_name}}
+                                        {{this.host_name}}
+                                    {{else}}
+                                        <span class="text-muted">Unknown</span>
+                                    {{/if}}
+                                </td>
+                                <td>
+                                    {{#if this.number_of_reviews}}
+                                        {{this.number_of_reviews}} reviews
+                                    {{else}}
+                                        <span class="text-muted">No reviews</span>
+                                    {{/if}}
+                                </td>
+                                <td>
+                                    {{#if this.review_rate_number}}
+                                        ⭐ {{this.review_rate_number}}/5
+                                    {{else}}
+                                        <span class="text-muted">No rating</span>
+                                    {{/if}}
+                                </td>
                                 <td>
                                     <a href="/listing/{{this.id}}" class="btn btn-sm btn-outline-primary">View</a>
                                 </td>
