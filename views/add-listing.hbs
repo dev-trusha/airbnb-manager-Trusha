@@ -1,63 +1,78 @@
-<div class="row">
-    <div class="col-12 col-md-8 col-lg-6">
-        <h1>Add New AirBnB Listing</h1>
+<div class="search-card">
+    <div class="card-body">
+        <h3 class="card-title text-center mb-4">Add New AirBnB Listing</h3>
         
         <form action="/add-listing" method="POST">
-            <div class="mb-3">
-                <label for="title" class="form-label">Title *</label>
-                <input type="text" class="form-control" id="title" name="title" required 
-                       minlength="10" maxlength="200">
-            </div>
-
-            <div class="mb-3">
-                <label for="price" class="form-label">Price per Night ($) *</label>
-                <input type="number" class="form-control" id="price" name="price" 
-                       min="0" step="0.01" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="description" class="form-label">Description</label>
-                <textarea class="form-control" id="description" name="description" 
-                         rows="3" maxlength="1000"></textarea>
-            </div>
-
-            <div class="mb-3">
-                <label for="location" class="form-label">Location *</label>
-                <input type="text" class="form-control" id="location" name="location" required>
-            </div>
-
             <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label for="bedrooms" class="form-label">Bedrooms</label>
-                    <input type="number" class="form-control" id="bedrooms" name="bedrooms" 
-                           min="0" value="1">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="NAME" class="form-label">Listing Name *</label>
+                        <input type="text" class="form-control" id="NAME" name="NAME" required 
+                               minlength="10" maxlength="200">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price per Night *</label>
+                        <input type="text" class="form-control" id="price" name="price" 
+                               placeholder="$1,000" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="neighbourhood" class="form-label">Neighbourhood *</label>
+                        <input type="text" class="form-control" id="neighbourhood" name="neighbourhood" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="neighbourhood_group" class="form-label">Neighbourhood Group</label>
+                        <select class="form-select" id="neighbourhood_group" name="neighbourhood_group">
+                            <option value="Manhattan">Manhattan</option>
+                            <option value="Brooklyn">Brooklyn</option>
+                            <option value="Queens">Queens</option>
+                            <option value="Bronx">Bronx</option>
+                            <option value="Staten Island">Staten Island</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="col-md-6 mb-3">
-                    <label for="bathrooms" class="form-label">Bathrooms</label>
-                    <input type="number" class="form-control" id="bathrooms" name="bathrooms" 
-                           min="0" value="1">
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="room_type" class="form-label">Room Type *</label>
+                        <select class="form-select" id="room_type" name="room_type" required>
+                            <option value="Private room">Private room</option>
+                            <option value="Entire home/apt">Entire home/apt</option>
+                            <option value="Shared room">Shared room</option>
+                            <option value="Hotel room">Hotel room</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="host_name" class="form-label">Host Name *</label>
+                        <input type="text" class="form-control" id="host_name" name="host_name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="minimum_nights" class="form-label">Minimum Nights</label>
+                        <input type="number" class="form-control" id="minimum_nights" name="minimum_nights" 
+                               min="1" value="1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="availability_365" class="form-label">Availability (Days/Year)</label>
+                        <input type="number" class="form-control" id="availability_365" name="availability_365" 
+                               min="0" max="365" value="365">
+                    </div>
                 </div>
             </div>
 
             <div class="mb-3">
-                <label for="propertyType" class="form-label">Property Type</label>
-                <select class="form-select" id="propertyType" name="propertyType">
-                    <option value="Apartment">Apartment</option>
-                    <option value="House">House</option>
-                    <option value="Condo">Condo</option>
-                    <option value="Villa">Villa</option>
-                    <option value="Studio">Studio</option>
-                </select>
+                <label for="house_rules" class="form-label">House Rules</label>
+                <textarea class="form-control" id="house_rules" name="house_rules" rows="3"></textarea>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Amenities (comma separated)</label>
-                <input type="text" class="form-control" id="amenities" name="amenities" 
-                       placeholder="WiFi, Kitchen, Pool, Parking">
+            <div class="text-center">
+                <button type="submit" class="btn btn-success btn-lg">Create Listing</button>
+                <a href="/listings" class="btn btn-secondary btn-lg">Cancel</a>
             </div>
-
-            <button type="submit" class="btn btn-success">Create Listing</button>
-            <a href="/listings" class="btn btn-secondary">Cancel</a>
         </form>
     </div>
 </div>

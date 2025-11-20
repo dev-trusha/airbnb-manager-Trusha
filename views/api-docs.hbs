@@ -1,0 +1,72 @@
+<div class="table-card">
+    <div class="card-body">
+        <h3 class="card-title mb-4">API Documentation</h3>
+        
+        <div class="alert alert-info">
+            <h5>Base URL: <code>{{baseUrl}}/api/listings</code></h5>
+        </div>
+
+        <h4 class="mt-4">Endpoints</h4>
+
+        <!-- GET All Listings -->
+        <div class="api-endpoint">
+            <h5>GET /api/listings</h5>
+            <p>Retrieve all listings with optional filtering, sorting, and pagination.</p>
+            <p><strong>Query Parameters:</strong></p>
+            <ul>
+                <li><code>page</code> - Page number (default: 1)</li>
+                <li><code>limit</code> - Items per page (default: 10)</li>
+                <li><code>neighbourhood</code> - Filter by neighbourhood</li>
+                <li><code>room_type</code> - Filter by room type</li>
+                <li><code>sortBy</code> - Sort field (default: id)</li>
+            </ul>
+            <p><strong>Example:</strong> <code>GET /api/listings?page=1&limit=5&room_type=Private+room</code></p>
+        </div>
+
+        <!-- GET Single Listing -->
+        <div class="api-endpoint">
+            <h5>GET /api/listings/:id</h5>
+            <p>Retrieve a single listing by ID.</p>
+            <p><strong>Example:</strong> <code>GET /api/listings/1005754</code></p>
+        </div>
+
+        <!-- POST Create Listing -->
+        <div class="api-endpoint">
+            <h5>POST /api/listings</h5>
+            <p>Create a new listing.</p>
+            <p><strong>Body (JSON):</strong></p>
+            <pre><code>{
+  "NAME": "Luxury Apartment in Manhattan",
+  "price": "$1,200",
+  "neighbourhood": "Manhattan",
+  "room_type": "Entire home/apt",
+  "host_name": "John Doe",
+  "minimum_nights": 2,
+  "availability_365": 300
+}</code></pre>
+        </div>
+
+        <!-- PUT Update Listing -->
+        <div class="api-endpoint">
+            <h5>PUT /api/listings/:id</h5>
+            <p>Update an existing listing.</p>
+            <p><strong>Example:</strong> <code>PUT /api/listings/1005754</code></p>
+            <p><strong>Body (JSON):</strong></p>
+            <pre><code>{
+  "price": "$1,300",
+  "minimum_nights": 3
+}</code></pre>
+        </div>
+
+        <!-- DELETE Listing -->
+        <div class="api-endpoint">
+            <h5>DELETE /api/listings/:id</h5>
+            <p>Delete a listing.</p>
+            <p><strong>Example:</strong> <code>DELETE /api/listings/1005754</code></p>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="/api/listings" class="btn btn-primary" target="_blank">Test API Endpoints</a>
+        </div>
+    </div>
+</div>

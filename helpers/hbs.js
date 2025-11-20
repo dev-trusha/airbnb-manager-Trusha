@@ -7,5 +7,11 @@ module.exports = {
     },
     eq: (a, b) => {
         return a === b;
+    },
+    gt: (a, b) => {
+        return a > b;
+    },
+    lt: (a, b) => {
+        return a < b;
     }
 };

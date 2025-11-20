@@ -1,0 +1,88 @@
+<div class="search-card">
+    <div class="card-body">
+        <h3 class="card-title text-center mb-4">Search by Listing ID</h3>
+        
+        <form action="/search-id" method="GET" class="mb-4">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="input-group input-group-lg">
+                        <input type="text" class="form-control" name="id" 
+                               placeholder="Enter Listing ID (e.g., 1005754)" 
+                               value="{{searchId}}" required>
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        {{#if listing}}
+        <!-- Search Results -->
+        <div class="table-card mt-4">
+            <div class="card-body">
+                <h4 class="text-success mb-4">Search Results Found</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Listing ID:</th>
+                                <td><strong>{{listing.id}}</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Name:</th>
+                                <td>{{listing.NAME}}</td>
+                            </tr>
+                            <tr>
+                                <th>Price:</th>
+                                <td class="text-success fw-bold">{{listing.price}}</td>
+                            </tr>
+                            <tr>
+                                <th>Neighbourhood:</th>
+                                <td>{{listing.neighbourhood}}, {{listing.neighbourhood_group}}</td>
+                            </tr>
+                            <tr>
+                                <th>Room Type:</th>
+                                <td>{{listing.room_type}}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Host:</th>
+                                <td>{{listing.host_name}}</td>
+                            </tr>
+                            <tr>
+                                <th>Reviews:</th>
+                                <td>{{listing.number_of_reviews}} (⭐ {{listing.review_rate_number}}/5)</td>
+                            </tr>
+                            <tr>
+                                <th>Minimum Nights:</th>
+                                <td>{{listing.minimum_nights}}</td>
+                            </tr>
+                            <tr>
+                                <th>Availability:</th>
+                                <td>{{listing.availability_365}}/365 days</td>
+                            </tr>
+                            <tr>
+                                <th>Property Type:</th>
+                                <td>{{listing.property_type}}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="/listing/{{listing.id}}" class="btn btn-primary">View Full Details</a>
+                    <a href="/search-id" class="btn btn-secondary">New Search</a>
+                </div>
+            </div>
+        </div>
+        {{else if searchId}}
+        <!-- No Results -->
+        <div class="alert alert-warning text-center">
+            <h4>No listing found with ID: {{searchId}}</h4>
+            <p>Please check the ID and try again.</p>
+            <a href="/search-id" class="btn btn-primary">Try Again</a>
+        </div>
+        {{/if}}
+    </div>
+</div>

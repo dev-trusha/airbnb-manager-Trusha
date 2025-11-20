@@ -1,0 +1,108 @@
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">{{stats.totalListings}}</div>
+            <div class="text-muted">Total Listings</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">{{stats.averagePrice}}</div>
+            <div class="text-muted">Avg Price/Night</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">{{stats.totalReviews}}</div>
+            <div class="text-muted">Total Reviews</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">{{stats.uniqueHosts}}</div>
+            <div class="text-muted">Unique Hosts</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Search Card -->
+<div class="search-card">
+    <div class="card-body">
+        <h3 class="card-title text-center mb-4">Search AirBnB Listings</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Search by Listing ID</h5>
+                <form action="/search-id" method="GET" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="id" placeholder="Enter Listing ID (e.g., 1005754)" required>
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <h5>Search by Room Type</h5>
+                <form action="/search-type" method="GET">
+                    <div class="input-group">
+                        <select class="form-select" name="room_type" required>
+                            <option value="">Select Room Type</option>
+                            <option value="Private room">Private room</option>
+                            <option value="Entire home/apt">Entire home/apt</option>
+                            <option value="Shared room">Shared room</option>
+                            <option value="Hotel room">Hotel room</option>
+                        </select>
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Listings -->
+<div class="table-card">
+    <div class="card-body">
+        <h3 class="card-title mb-4">Recent Listings</h3>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Neighbourhood</th>
+                        <th>Room Type</th>
+                        <th>Reviews</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each listings}}
+                    <tr>
+                        <td><strong>{{this.id}}</strong></td>
+                        <td>{{this.NAME}}</td>
+                        <td class="text-success fw-bold">{{this.price}}</td>
+                        <td>{{this.neighbourhood}}</td>
+                        <td><span class="badge bg-primary">{{this.room_type}}</span></td>
+                        <td>{{this.number_of_reviews}} (⭐ {{this.review_rate_number}})</td>
+                        <td>
+                            <a href="/listing/{{this.id}}" class="btn btn-sm btn-outline-primary">View</a>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="copyToClipboard('{{this.id}}')">Copy ID</button>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        <div class="text-center mt-3">
+            <a href="/listings" class="btn btn-primary">View All Listings</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyToClipboard(id) {
+    navigator.clipboard.writeText(id).then(() => {
+        alert('Listing ID copied to clipboard: ' + id);
+    });
+}
+</script>

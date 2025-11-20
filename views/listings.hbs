@@ -1,72 +1,77 @@
-<div class="row">
-    <div class="col-12">
-        <h1>All AirBnB Listings</h1>
+<div class="table-card">
+    <div class="card-body">
+        <h3 class="card-title mb-4">All AirBnB Listings</h3>
         
-        <!-- Search Form -->
-        <div class="card mb-4">
-            <div class="card-body">
-                <h5 class="card-title">Search & Filter</h5>
-                <form method="GET" action="/listings">
-                    <div class="row">
-                        <div class="col-md-3 mb-2">
-                            <input type="text" class="form-control" name="neighbourhood" 
-                                   placeholder="Neighbourhood" value="{{neighbourhood}}">
-                        </div>
-                        <div class="col-md-3 mb-2">
-                            <input type="text" class="form-control" name="neighbourhood_group" 
-                                   placeholder="Neighbourhood Group" value="{{neighbourhood_group}}">
-                        </div>
-                        <div class="col-md-3 mb-2">
-                            <select class="form-select" name="room_type">
-                                <option value="">Any Room Type</option>
-                                <option value="Private room" {{#eq room_type "Private room"}}selected{{/eq}}>Private room</option>
-                                <option value="Entire home/apt" {{#eq room_type "Entire home/apt"}}selected{{/eq}}>Entire home/apt</option>
-                                <option value="Shared room" {{#eq room_type "Shared room"}}selected{{/eq}}>Shared room</option>
-                                <option value="Hotel room" {{#eq room_type "Hotel room"}}selected{{/eq}}>Hotel room</option>
-                            </select>
-                        </div>
-                        <div class="col-md-3 mb-2">
-                            <button type="submit" class="btn btn-primary">Search</button>
-                            <a href="/listings" class="btn btn-secondary">Clear</a>
-                        </div>
+        <!-- Search and Filter -->
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <form method="GET" action="/listings" class="row g-2">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="neighbourhood" 
+                               placeholder="Neighbourhood" value="{{neighbourhood}}">
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select" name="room_type">
+                            <option value="">All Room Types</option>
+                            <option value="Private room" {{#eq room_type "Private room"}}selected{{/eq}}>Private room</option>
+                            <option value="Entire home/apt" {{#eq room_type "Entire home/apt"}}selected{{/eq}}>Entire home/apt</option>
+                            <option value="Shared room" {{#eq room_type "Shared room"}}selected{{/eq}}>Shared room</option>
+                            <option value="Hotel room" {{#eq room_type "Hotel room"}}selected{{/eq}}>Hotel room</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-primary w-100">Filter</button>
                     </div>
                 </form>
             </div>
+            <div class="col-md-4 text-end">
+                <a href="/add-listing" class="btn btn-success">+ Add New Listing</a>
+            </div>
         </div>
 
-        <!-- Listings Grid -->
-        <div class="row">
-            {{#each listings}}
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100 listing-card">
-                    <div class="card-body">
-                        <h5 class="card-title">{{this.NAME}}</h5>
-                        <p class="card-text">
-                            <strong class="text-success">{{this.price}}</strong> per night<br>
-                            📍 {{this.neighbourhood}}, {{this.neighbourhood_group}}<br>
-                            🏠 {{this.room_type}} • {{this.property_type}}<br>
-                            ⭐ {{this.review_rate_number}}/5 ({{this.number_of_reviews}} reviews)<br>
-                            🛌 Min. {{this.minimum_nights}} nights
-                        </p>
-                        <p class="card-text">
-                            <small>Host: {{this.host_name}}</small><br>
-                            <small>ID: {{this.id}}</small>
-                        </p>
-                    </div>
-                    <div class="card-footer">
-                        <a href="/listing/{{this.id}}" class="btn btn-primary btn-sm">View Details</a>
-                        <button class="btn btn-outline-secondary btn-sm" 
-                                onclick="copyToClipboard('{{this.id}}')">Copy ID</button>
-                    </div>
-                </div>
-            </div>
-            {{/each}}
+        <!-- Listings Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Neighbourhood</th>
+                        <th>Room Type</th>
+                        <th>Host</th>
+                        <th>Reviews</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each listings}}
+                    <tr>
+                        <td><strong>{{this.id}}</strong></td>
+                        <td>{{this.NAME}}</td>
+                        <td class="text-success fw-bold">{{this.price}}</td>
+                        <td>{{this.neighbourhood}}</td>
+                        <td><span class="badge bg-primary">{{this.room_type}}</span></td>
+                        <td>{{this.host_name}}</td>
+                        <td>
+                            <small>{{this.number_of_reviews}} reviews</small><br>
+                            <small>⭐ {{this.review_rate_number}}/5</small>
+                        </td>
+                        <td>
+                            <a href="/listing/{{this.id}}" class="btn btn-sm btn-outline-primary">View</a>
+                            <button class="btn btn-sm btn-outline-secondary" 
+                                    onclick="copyToClipboard('{{this.id}}')">Copy ID</button>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
         </div>
 
         {{#if hasNextPage}}
         <div class="text-center mt-4">
-            <a href="/listings?page={{add currentPage 1}}{{#if neighbourhood}}&neighbourhood={{neighbourhood}}{{/if}}{{#if neighbourhood_group}}&neighbourhood_group={{neighbourhood_group}}{{/if}}{{#if room_type}}&room_type={{room_type}}{{/if}}" 
-               class="btn btn-primary">Load More</a>
+            <a href="/listings?page={{add currentPage 1}}{{#if neighbourhood}}&neighbourhood={{neighbourhood}}{{/if}}{{#if room_type}}&room_type={{room_type}}{{/if}}" 
+               class="btn btn-primary">Load More Listings</a>
         </div>
         {{/if}}
     </div>

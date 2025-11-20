@@ -1,0 +1,70 @@
+<div class="search-card">
+    <div class="card-body">
+        <h3 class="card-title text-center mb-4">Search by Room Type</h3>
+        
+        <form action="/search-type" method="GET" class="mb-4">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="input-group input-group-lg">
+                        <select class="form-select" name="room_type" required>
+                            <option value="">Select Room Type</option>
+                            <option value="Private room" {{#eq roomType "Private room"}}selected{{/eq}}>Private room</option>
+                            <option value="Entire home/apt" {{#eq roomType "Entire home/apt"}}selected{{/eq}}>Entire home/apt</option>
+                            <option value="Shared room" {{#eq roomType "Shared room"}}selected{{/eq}}>Shared room</option>
+                            <option value="Hotel room" {{#eq roomType "Hotel room"}}selected{{/eq}}>Hotel room</option>
+                        </select>
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        {{#if listings}}
+        <!-- Search Results -->
+        <div class="table-card mt-4">
+            <div class="card-body">
+                <h4 class="text-success mb-4">
+                    Found {{listings.length}} listings for: {{roomType}}
+                </h4>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Neighbourhood</th>
+                                <th>Host</th>
+                                <th>Reviews</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each listings}}
+                            <tr>
+                                <td><strong>{{this.id}}</strong></td>
+                                <td>{{this.NAME}}</td>
+                                <td class="text-success fw-bold">{{this.price}}</td>
+                                <td>{{this.neighbourhood}}</td>
+                                <td>{{this.host_name}}</td>
+                                <td>{{this.number_of_reviews}} (⭐ {{this.review_rate_number}})</td>
+                                <td>
+                                    <a href="/listing/{{this.id}}" class="btn btn-sm btn-outline-primary">View</a>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {{else if roomType}}
+        <!-- No Results -->
+        <div class="alert alert-warning text-center">
+            <h4>No listings found for type: {{roomType}}</h4>
+            <p>Please try a different room type.</p>
+            <a href="/search-type" class="btn btn-primary">Try Again</a>
+        </div>
+        {{/if}}
+    </div>
+</div>
