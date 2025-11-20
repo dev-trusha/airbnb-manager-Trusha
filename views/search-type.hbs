@@ -20,7 +20,6 @@
         </form>
 
         {{#if listings}}
-        <!-- Search Results -->
         <div class="table-card mt-4">
             <div class="card-body">
                 <h4 class="text-success mb-4">
@@ -48,22 +47,22 @@
                                 <td class="text-success fw-bold">{{this.price}}</td>
                                 <td>{{this.neighbourhood}}</td>
                                 <td>
-                                    {{#if this.host_name}}
-                                        {{this.host_name}}
+                                    {{#if this.[host name]}}
+                                        {{this.[host name]}}
                                     {{else}}
                                         <span class="text-muted">Unknown</span>
                                     {{/if}}
                                 </td>
                                 <td>
-                                    {{#if this.number_of_reviews}}
-                                        {{this.number_of_reviews}} reviews
+                                    {{#if this.[number of reviews]}}
+                                        {{this.[number of reviews]}} reviews
                                     {{else}}
                                         <span class="text-muted">No reviews</span>
                                     {{/if}}
                                 </td>
                                 <td>
-                                    {{#if this.review_rate_number}}
-                                        ⭐ {{this.review_rate_number}}/5
+                                    {{#if this.[review rate number]}}
+                                        ⭐ {{this.[review rate number]}}/5
                                     {{else}}
                                         <span class="text-muted">No rating</span>
                                     {{/if}}
@@ -79,7 +78,6 @@
             </div>
         </div>
         {{else if roomType}}
-        <!-- No Results -->
         <div class="alert alert-warning text-center">
             <h4>No listings found for type: {{roomType}}</h4>
             <p>Please try a different room type.</p>

@@ -25,7 +25,6 @@
     </div>
 </div>
 
-<!-- Quick Search Card -->
 <div class="search-card">
     <div class="card-body">
         <h3 class="card-title text-center mb-4">Search AirBnB Listings</h3>
@@ -34,7 +33,7 @@
                 <h5>Search by Listing ID</h5>
                 <form action="/search-id" method="GET" class="mb-3">
                     <div class="input-group">
-                        <input type="text" class="form-control" name="id" placeholder="Enter Listing ID (e.g., 1001254)" required>
+                        <input type="text" class="form-control" name="id" placeholder="Enter Listing ID" required>
                         <button class="btn btn-primary" type="submit">Search</button>
                     </div>
                 </form>
@@ -58,10 +57,14 @@
     </div>
 </div>
 
-<!-- Recent Listings -->
 <div class="table-card">
     <div class="card-body">
-        <h3 class="card-title mb-4">Recent Listings</h3>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="card-title mb-0">Recent Listings</h3>
+            <a href="/add-listing" class="btn btn-success">
+                <i class="fas fa-plus"></i> Add New Listing
+            </a>
+        </div>
         <div class="table-responsive">
             <table class="table table-hover">
                 <thead>
@@ -84,34 +87,45 @@
                         <td class="text-success fw-bold">{{this.price}}</td>
                         <td>{{this.neighbourhood}}</td>
                         <td>
-                            {{#if this.room_type}}
-                                <span class="badge bg-primary">{{this.room_type}}</span>
+                            {{#if this.[room type]}}
+                                <span class="badge bg-primary">{{this.[room type]}}</span>
                             {{else}}
                                 <span class="badge bg-secondary">Not specified</span>
                             {{/if}}
                         </td>
                         <td>
-                            {{#if this.host_name}}
-                                {{this.host_name}}
+                            {{#if this.[host name]}}
+                                {{this.[host name]}}
                             {{else}}
                                 <span class="text-muted">Unknown</span>
                             {{/if}}
                         </td>
                         <td>
-                            {{#if this.review_rate_number}}
-                                ⭐ {{this.review_rate_number}}/5
+                            {{#if this.[review rate number]}}
+                                ⭐ {{this.[review rate number]}}/5
                             {{else}}
                                 <span class="text-muted">No rating</span>
                             {{/if}}
                         </td>
                         <td>
-                            <a href="/listing/{{this.id}}" class="btn btn-sm btn-outline-primary">View</a>
+                            <div class="action-buttons">
+                                <a href="/listing/{{this.id}}" class="btn btn-primary btn-sm" title="View">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="/edit-listing/{{this.id}}" class="btn btn-warning btn-sm" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <button type="button" class="btn btn-danger btn-sm" title="Delete"
+                                        onclick="deleteListing('{{this.id}}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                     {{else}}
                     <tr>
                         <td colspan="8" class="text-center text-muted py-4">
-                            No listings found. <a href="/add-listing">Add the first listing</a>
+                            No listings found.
                         </td>
                     </tr>
                     {{/each}}
@@ -125,9 +139,75 @@
 </div>
 
 <script>
-function copyToClipboard(id) {
-    navigator.clipboard.writeText(id).then(() => {
-        alert('Listing ID copied to clipboard: ' + id);
-    });
+async function deleteListing(listingId) {
+    if (confirm('Are you sure you want to delete this listing?')) {
+        try {
+            const response = await fetch(`/delete-listing/${listingId}`, {
+                method: 'POST'
+            });
+            
+            if (response.ok) {
+                location.reload();
+            } else {
+                alert('Error deleting listing');
+            }
+        } catch (error) {
+            alert('Error deleting listing: ' + error.message);
+        }
+    }
 }
 </script>
+
+<style>
+.action-buttons {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.action-buttons .btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 4px;
+}
+
+.action-buttons .btn-sm {
+    font-size: 12px;
+}
+
+/* Stat card styling */
+.stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid #e9ecef;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Search card styling */
+.search-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    border: 1px solid #e9ecef;
+}
+
+.table-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: 1px solid #e9ecef;
+}
+</style>

@@ -7,7 +7,7 @@
                 <div class="col-md-6">
                     <div class="input-group input-group-lg">
                         <input type="text" class="form-control" name="id" 
-                               placeholder="Enter Listing ID (e.g., 1001254)" 
+                               placeholder="Enter Listing ID" 
                                value="{{searchId}}" required>
                         <button class="btn btn-primary" type="submit">Search</button>
                     </div>
@@ -16,7 +16,6 @@
         </form>
 
         {{#if listing}}
-        <!-- Search Results -->
         <div class="table-card mt-4">
             <div class="card-body">
                 <h4 class="text-success mb-4">Search Results Found</h4>
@@ -37,13 +36,13 @@
                             </tr>
                             <tr>
                                 <th>Neighbourhood:</th>
-                                <td>{{listing.neighbourhood}}, {{listing.neighbourhood_group}}</td>
+                                <td>{{listing.neighbourhood}}, {{listing.[neighbourhood group]}}</td>
                             </tr>
                             <tr>
                                 <th>Room Type:</th>
                                 <td>
-                                    {{#if listing.room_type}}
-                                        {{listing.room_type}}
+                                    {{#if listing.[room type]}}
+                                        {{listing.[room type]}}
                                     {{else}}
                                         <span class="text-muted">Not specified</span>
                                     {{/if}}
@@ -56,8 +55,8 @@
                             <tr>
                                 <th>Host:</th>
                                 <td>
-                                    {{#if listing.host_name}}
-                                        {{listing.host_name}}
+                                    {{#if listing.[host name]}}
+                                        {{listing.[host name]}}
                                     {{else}}
                                         <span class="text-muted">Unknown</span>
                                     {{/if}}
@@ -66,33 +65,23 @@
                             <tr>
                                 <th>Reviews:</th>
                                 <td>
-                                    {{#if listing.number_of_reviews}}
-                                        {{listing.number_of_reviews}} reviews
+                                    {{#if listing.[number of reviews]}}
+                                        {{listing.[number of reviews]}} reviews
                                     {{else}}
                                         No reviews
                                     {{/if}}
-                                    {{#if listing.review_rate_number}}
-                                        (⭐ {{listing.review_rate_number}}/5)
+                                    {{#if listing.[review rate number]}}
+                                        (⭐ {{listing.[review rate number]}}/5)
                                     {{/if}}
                                 </td>
                             </tr>
                             <tr>
                                 <th>Minimum Nights:</th>
-                                <td>{{listing.minimum_nights}}</td>
-                            </tr>
-                            <tr>
-                                <th>Availability:</th>
-                                <td>{{listing.availability_365}}/365 days</td>
+                                <td>{{listing.[minimum nights]}}</td>
                             </tr>
                             <tr>
                                 <th>Property Type:</th>
-                                <td>
-                                    {{#if listing.property_type}}
-                                        {{listing.property_type}}
-                                    {{else}}
-                                        <span class="text-muted">Not specified</span>
-                                    {{/if}}
-                                </td>
+                                <td>{{listing.property_type}}</td>
                             </tr>
                         </table>
                     </div>
@@ -104,7 +93,6 @@
             </div>
         </div>
         {{else if searchId}}
-        <!-- No Results -->
         <div class="alert alert-warning text-center">
             <h4>No listing found with ID: {{searchId}}</h4>
             <p>Please check the ID and try again.</p>

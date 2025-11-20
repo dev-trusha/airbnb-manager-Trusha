@@ -1,49 +1,21 @@
 const Listing = require("../models/listing");
 
-// GET ALL listings with filtering, sorting, pagination
+// GET ALL listings
 exports.getAll = async (req, res, next) => {
   try {
     const { 
-      minPrice, 
-      maxPrice, 
       neighbourhood,
-      neighbourhood_group,
       room_type,
-      property_type,
-      sortBy = "id", 
       page = 1, 
       limit = 10 
     } = req.query;
 
     const filter = {};
 
-    // Price filtering (extract numeric value from price string)
-    if (minPrice || maxPrice) {
-      filter.$expr = {};
-      if (minPrice && maxPrice) {
-        filter.$expr.$and = [
-          { $gte: [{ $toDouble: { $replaceOne: { input: "$price", find: "$", replacement: "" } } }, Number(minPrice)] },
-          { $lte: [{ $toDouble: { $replaceOne: { input: "$price", find: "$", replacement: "" } } }, Number(maxPrice)] }
-        ];
-      } else if (minPrice) {
-        filter.$expr.$gte = [{ $toDouble: { $replaceOne: { input: "$price", find: "$", replacement: "" } } }, Number(minPrice)];
-      } else if (maxPrice) {
-        filter.$expr.$lte = [{ $toDouble: { $replaceOne: { input: "$price", find: "$", replacement: "" } } }, Number(maxPrice)];
-      }
-    }
-
-    // Location filtering
     if (neighbourhood) filter.neighbourhood = new RegExp(neighbourhood, 'i');
-    if (neighbourhood_group) filter.neighbourhood_group = new RegExp(neighbourhood_group, 'i');
-    
-    // Room type filtering
-    if (room_type) filter.room_type = room_type;
-    
-    // Property type filtering
-    if (property_type) filter.property_type = property_type;
+    if (room_type) filter['room type'] = room_type;
 
     const listings = await Listing.find(filter)
-      .sort(sortBy)
       .skip((page - 1) * limit)
       .limit(Number(limit))
       .lean();
@@ -59,7 +31,7 @@ exports.getAll = async (req, res, next) => {
   }
 };
 
-// GET ONE listing by id (your custom id, not _id)
+// GET ONE listing by id
 exports.getOne = async (req, res, next) => {
   try {
     const listing = await Listing.findOne({ id: req.params.id }).lean();
@@ -73,7 +45,6 @@ exports.getOne = async (req, res, next) => {
 // CREATE new listing
 exports.create = async (req, res, next) => {
   try {
-    // Generate a new id if not provided
     if (!req.body.id) {
       const lastListing = await Listing.findOne().sort({ id: -1 });
       req.body.id = lastListing ? lastListing.id + 1 : 1000000;

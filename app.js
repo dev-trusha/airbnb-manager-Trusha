@@ -55,11 +55,9 @@ process.on("SIGINT", async () => {
 const listingRoutes = require("./routes/listings");
 app.use("/api/listings", listingRoutes);
 
-// =============================================================================
-// VIEW ROUTES WITH ITES315 STYLING
-// =============================================================================
+// VIEW ROUTES
 
-// Home route with stats (Dashboard)
+// Home route
 app.get("/", async (req, res) => {
   try {
     const Listing = require("./models/listing");
@@ -67,9 +65,8 @@ app.get("/", async (req, res) => {
     
     // Calculate stats
     const totalListings = await Listing.countDocuments();
-    const uniqueHosts = await Listing.distinct('host_name').then(hosts => hosts.length);
+    const uniqueHosts = await Listing.distinct("host name").then(hosts => hosts.length);
     
-    // Calculate average price
     const sampleListings = await Listing.find().limit(100).lean();
     const totalPrice = sampleListings.reduce((sum, listing) => {
       const price = parseFloat(listing.price?.replace(/[$,]/g, '')) || 0;
@@ -77,9 +74,8 @@ app.get("/", async (req, res) => {
     }, 0);
     const averagePrice = (totalPrice / Math.max(sampleListings.length, 1)).toFixed(2);
     
-    // Calculate total reviews
     const totalReviewsResult = await Listing.aggregate([
-      { $group: { _id: null, total: { $sum: "$number_of_reviews" } } }
+      { $group: { _id: null, total: { $sum: { $toInt: "$number of reviews" } } } }
     ]);
     const totalReviews = totalReviewsResult[0]?.total || 0;
 
@@ -112,7 +108,7 @@ app.get("/listings", async (req, res) => {
     
     const filter = {};
     if (neighbourhood) filter.neighbourhood = new RegExp(neighbourhood, 'i');
-    if (room_type) filter.room_type = room_type;
+    if (room_type) filter['room type'] = room_type;
     
     const listings = await Listing.find(filter)
       .skip((page - 1) * limit)
@@ -146,7 +142,7 @@ app.get("/search-id", async (req, res) => {
     let listing = null;
 
     if (id) {
-      listing = await Listing.findOne({ id: parseInt(id) }).lean();
+      listing = await Listing.findOne({ id: id }).lean();
     }
 
     res.render("search-id", {
@@ -173,7 +169,7 @@ app.get("/search-type", async (req, res) => {
     let listings = [];
 
     if (room_type) {
-      listings = await Listing.find({ room_type }).limit(50).lean();
+      listings = await Listing.find({ 'room type': room_type }).limit(50).lean();
     }
 
     res.render("search-type", {
@@ -192,39 +188,56 @@ app.get("/search-type", async (req, res) => {
   }
 });
 
-// Add Listing form route
+// ADD LISTING ROUTES
+
+// Show add listing form
 app.get("/add-listing", (req, res) => {
-  res.render("add-listing", { 
+  res.render("add-listing", {
     title: "Add New Listing",
-    activeTab: 'add'
+    activeTab: 'add-listing'
   });
 });
 
-// Create Listing route
+// Handle add listing form submission
 app.post("/add-listing", async (req, res) => {
   try {
     const Listing = require("./models/listing");
     
-    // Generate new id if not provided
-    if (!req.body.id) {
-      const lastListing = await Listing.findOne().sort({ id: -1 });
-      req.body.id = lastListing ? lastListing.id + 1 : 1000000;
-    }
+    // Generate a unique ID
+    const lastListing = await Listing.findOne().sort({ id: -1 });
+    const newId = lastListing ? lastListing.id + 1 : 1000000;
     
-    // Set default values if not provided
-    if (!req.body.number_of_reviews) req.body.number_of_reviews = 0;
-    if (!req.body.review_rate_number) req.body.review_rate_number = 5;
-    if (!req.body.availability_365) req.body.availability_365 = 365;
-    if (!req.body.minimum_nights) req.body.minimum_nights = 1;
+    // Prepare listing data - map form fields to database fields
+    const listingData = {
+      id: newId,
+      NAME: req.body.NAME,
+      price: req.body.price,
+      neighbourhood: req.body.neighbourhood,
+      neighbourhood_group: req.body.neighbourhood_group,
+      "room type": req.body.room_type,
+      "host name": req.body.host_name,
+      "minimum nights": req.body.minimum_nights,
+      "availability 365": req.body.availability_365,
+      "house_rules": req.body.house_rules,
+      // Add default values for required fields that might be missing
+      "number of reviews": "0",
+      "last review": "",
+      "reviews per month": "",
+      "calculated host listings count": "1",
+      "license": ""
+    };
     
-    await Listing.create(req.body);
-    res.redirect("/listings");
+    // Create new listing
+    const newListing = await Listing.create(listingData);
+    
+    // Redirect to the new listing's detail page
+    res.redirect(`/listing/${newListing.id}`);
+    
   } catch (err) {
-    console.error('Create listing error:', err);
-    res.render("error", { 
-      title: "Error", 
-      activeTab: 'add',
-      message: "Failed to create listing" 
+    console.error('Add listing error:', err);
+    res.render("error", {
+      title: "Error",
+      message: "Failed to create listing: " + err.message
     });
   }
 });
@@ -255,6 +268,105 @@ app.get("/listing/:id", async (req, res) => {
   }
 });
 
+// UPDATE LISTING ROUTES
+
+// Show edit listing form
+app.get("/edit-listing/:id", async (req, res) => {
+  try {
+    const Listing = require("./models/listing");
+    const listing = await Listing.findOne({ id: req.params.id }).lean();
+    
+    if (!listing) {
+      return res.render("error", {
+        title: "Not Found",
+        message: "Listing not found"
+      });
+    }
+    
+    res.render("edit-listing", {
+      title: "Edit Listing",
+      activeTab: 'edit-listing',
+      listing
+    });
+  } catch (err) {
+    console.error('Edit listing error:', err);
+    res.render("error", {
+      title: "Error",
+      message: "Failed to load listing for editing"
+    });
+  }
+});
+
+// Handle edit listing form submission
+app.post("/edit-listing/:id", async (req, res) => {
+  try {
+    const Listing = require("./models/listing");
+    
+    // Prepare updated listing data
+    const updateData = {
+      NAME: req.body.NAME,
+      price: req.body.price,
+      neighbourhood: req.body.neighbourhood,
+      neighbourhood_group: req.body.neighbourhood_group,
+      "room type": req.body.room_type,
+      "host name": req.body.host_name,
+      "minimum nights": req.body.minimum_nights,
+      "availability 365": req.body.availability_365,
+      "house_rules": req.body.house_rules
+    };
+    
+    // Update listing
+    const updatedListing = await Listing.findOneAndUpdate(
+      { id: req.params.id },
+      updateData,
+      { new: true, runValidators: true }
+    );
+    
+    if (!updatedListing) {
+      return res.render("error", {
+        title: "Error",
+        message: "Listing not found"
+      });
+    }
+    
+    // Redirect to the updated listing's detail page
+    res.redirect(`/listing/${updatedListing.id}`);
+    
+  } catch (err) {
+    console.error('Update listing error:', err);
+    res.render("error", {
+      title: "Error",
+      message: "Failed to update listing: " + err.message
+    });
+  }
+});
+
+// DELETE LISTING ROUTE
+app.post("/delete-listing/:id", async (req, res) => {
+  try {
+    const Listing = require("./models/listing");
+    
+    const deletedListing = await Listing.findOneAndDelete({ id: req.params.id });
+    
+    if (!deletedListing) {
+      return res.render("error", {
+        title: "Error",
+        message: "Listing not found"
+      });
+    }
+    
+    // Redirect to home page after deletion
+    res.redirect("/");
+    
+  } catch (err) {
+    console.error('Delete listing error:', err);
+    res.render("error", {
+      title: "Error",
+      message: "Failed to delete listing: " + err.message
+    });
+  }
+});
+
 // API Documentation route
 app.get("/api-docs", (req, res) => {
   res.render("api-docs", {
@@ -264,11 +376,7 @@ app.get("/api-docs", (req, res) => {
   });
 });
 
-// =============================================================================
-// ERROR HANDLING MIDDLEWARE
-// =============================================================================
-
-// 404 handler for undefined routes
+// ERROR HANDLING
 app.use((req, res) => {
   res.status(404).render("error", { 
     title: "Not Found", 
@@ -276,7 +384,6 @@ app.use((req, res) => {
   });
 });
 
-// Global error handling middleware
 app.use((err, req, res, next) => {
   console.error('Global error handler:', err);
 
@@ -293,23 +400,15 @@ app.use((err, req, res, next) => {
     });
   }
 
-  if (req.accepts('html')) {
-    res.status(500).render("error", { 
-      title: "Error", 
-      message: "Internal Server Error" 
-    });
-  } else {
-    res.status(500).json({ message: "Internal Server Error" });
-  }
+  res.status(500).render("error", { 
+    title: "Error", 
+    message: "Internal Server Error" 
+  });
 });
 
-// =============================================================================
 // SERVER STARTUP
-// =============================================================================
-
 const PORT = process.env.PORT || 8000;
 
-// Only listen locally, not in Vercel (for compatibility)
 if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`=================================`);
@@ -320,5 +419,4 @@ if (require.main === module) {
   });
 }
 
-// Export for Vercel
 module.exports = app;
